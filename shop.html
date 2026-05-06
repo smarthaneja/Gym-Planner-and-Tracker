@@ -1,0 +1,1948 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymBro Shop — Supplement Store</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/x-icon" href="shop/favicon.png" />
+    <style>
+      /* ================================================
+         SHOP PAGE — Standalone Supplement Store
+         Theme: Warm Sunrise / Athletic — matches GymBro
+         ================================================ */
+
+      /* ---------- CSS VARIABLES ---------- */
+      :root {
+        --bg: #fdf6ef;
+        --surface: #ffffff;
+        --surface2: #fef2e6;
+        --border: rgba(220, 150, 80, 0.18);
+        --text: #1a1208;
+        --text-muted: #8a7060;
+        --text-light: #b89880;
+        --orange: #f26e22;
+        --orange-lt: #ffa35e;
+        --orange-glow: rgba(242, 110, 34, 0.22);
+        --amber: #ffb347;
+        --green: #3ec46d;
+        --coral: #e84b3a;
+        --shadow-sm: 0 2px 12px rgba(180, 100, 30, 0.08);
+        --shadow-md: 0 6px 28px rgba(180, 100, 30, 0.14);
+        --shadow-lg: 0 14px 48px rgba(180, 100, 30, 0.2);
+        --radius: 18px;
+        --radius-sm: 12px;
+        --transition: 0.22s ease;
+      }
+
+      body.dark {
+        --bg: #131210;
+        --surface: #1e1c18;
+        --surface2: #252219;
+        --border: rgba(255, 180, 80, 0.1);
+        --text: #f0ebe3;
+        --text-muted: #8a7e6a;
+        --text-light: #5a5040;
+        --orange-glow: rgba(242, 110, 34, 0.15);
+        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.4);
+        --shadow-md: 0 6px 28px rgba(0, 0, 0, 0.5);
+        --shadow-lg: 0 14px 48px rgba(0, 0, 0, 0.6);
+      }
+
+      /* ---------- RESET ---------- */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Outfit", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        min-height: 100vh;
+        transition:
+          background var(--transition),
+          color var(--transition);
+        overflow-x: hidden;
+      }
+
+      /* Big ambient glow behind page */
+      body::before {
+        content: "";
+        position: fixed;
+        top: -150px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        height: 500px;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(242, 110, 34, 0.1) 0%,
+          transparent 68%
+        );
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .shop-header-logo {
+        height: 80px;
+        width: auto;
+        display: block;
+        object-fit: contain;
+      }
+
+      /* ---------- HEADER ---------- */
+      .shop-header {
+        position: sticky;
+        top: 0;
+        z-index: 200;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+      }
+
+      .shop-header-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 10px 28px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      /* Back to Dashboard link */
+      .btn-back {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--surface2);
+        border: 1.5px solid var(--border);
+        color: var(--text-muted);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 9px 16px;
+        border-radius: 50px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all var(--transition);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .btn-back:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+        background: rgba(242, 110, 34, 0.06);
+      }
+
+      /* Shop title in header */
+      .shop-header-title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+      }
+
+      .shop-header-title h1 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .shop-header-tagline {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        display: none;
+      }
+
+      @media (min-width: 600px) {
+        .shop-header-tagline {
+          display: block;
+        }
+      }
+
+      /* Dark mode toggle */
+      .btn-theme {
+        background: var(--surface2);
+        border: 1.5px solid var(--border);
+        color: var(--text);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+        padding: 9px 16px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all var(--transition);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .btn-theme:hover {
+        background: var(--orange);
+        color: #fff;
+        border-color: var(--orange);
+      }
+
+      /* Cart button in header */
+      .btn-cart-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: linear-gradient(135deg, var(--orange), var(--amber));
+        border: none;
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 700;
+        padding: 10px 20px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all var(--transition);
+        box-shadow: 0 4px 14px var(--orange-glow);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .btn-cart-header:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(242, 110, 34, 0.42);
+      }
+
+      .cart-count-badge {
+        background: #fff;
+        color: var(--orange);
+        font-size: 0.72rem;
+        font-weight: 800;
+        min-width: 20px;
+        height: 20px;
+        border-radius: 50px;
+        padding: 0 5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        line-height: 1;
+        display: none; /* hidden when 0 */
+      }
+
+      .cart-count-badge.visible {
+        display: inline-flex;
+      }
+
+      /* ---------- HERO BANNER ---------- */
+      .shop-hero {
+        position: relative;
+        min-height: 160px;
+        background: linear-gradient(
+          135deg,
+          var(--orange) 0%,
+          var(--amber) 100%
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      .shop-hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: 0;
+      }
+
+      .shop-hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 48px 28px 44px;
+        width: 100%;
+        background: rgba(0, 0, 0, 0.18);
+      }
+
+      .shop-hero::before {
+        content: "💪";
+        position: absolute;
+        font-size: 10rem;
+        opacity: 0.07;
+        top: -20px;
+        right: -10px;
+        line-height: 1;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .shop-hero::after {
+        content: "🏋️";
+        position: absolute;
+        font-size: 9rem;
+        opacity: 0.07;
+        bottom: -20px;
+        left: 0px;
+        line-height: 1;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .shop-hero-content h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(1.6rem, 4vw, 2.4rem);
+        font-weight: 900;
+        color: #fff;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      }
+
+      .shop-hero-content p {
+        color: rgba(255, 255, 255, 0.92);
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      /* ---------- MAIN CONTENT ---------- */
+      .shop-main {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 36px 24px 60px;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ---------- FILTER BAR ---------- */
+      .filter-bar {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+        margin-bottom: 30px;
+        box-shadow: var(--shadow-sm);
+      }
+
+      .filter-bar-title {
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      .filter-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+
+      .filter-row:last-child {
+        margin-bottom: 0;
+      }
+
+      .filter-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        min-width: 80px;
+        flex-shrink: 0;
+      }
+
+      .filter-pills {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .filter-pill {
+        background: var(--surface2);
+        border: 1.5px solid var(--border);
+        color: var(--text-muted);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 600;
+        padding: 7px 16px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all var(--transition);
+        white-space: nowrap;
+      }
+
+      .filter-pill:hover {
+        border-color: var(--orange);
+        color: var(--orange);
+        background: rgba(242, 110, 34, 0.06);
+      }
+
+      .filter-pill.active {
+        background: var(--orange);
+        border-color: var(--orange);
+        color: #fff;
+        box-shadow: 0 3px 12px var(--orange-glow);
+      }
+
+      /* ---------- RESULTS COUNT ---------- */
+      .results-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .results-count {
+        font-size: 0.84rem;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .results-count span {
+        color: var(--orange);
+        font-weight: 800;
+      }
+
+      /* ---------- PRODUCT GRID ---------- */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 20px;
+      }
+
+      /* No results */
+      .no-results {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        background: var(--surface);
+        border: 1.5px dashed var(--border);
+        border-radius: var(--radius);
+      }
+
+      .no-results .no-results-icon {
+        font-size: 3rem;
+        display: block;
+        margin-bottom: 12px;
+      }
+
+      /* ---------- PRODUCT IMAGE ---------- */
+      .product-img-wrap {
+        width: 100%;
+        height: 130px;
+        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+        overflow: hidden;
+        background: var(--surface2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: -22px -18px 8px;
+        width: calc(100% + 36px);
+        flex-shrink: 0;
+      }
+
+      .product-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 14px;
+        transition: transform 0.3s ease;
+      }
+
+      .product-card:hover .product-img {
+        transform: scale(1.07);
+      }
+
+      /* Fallback emoji (shown when image fails) */
+      .product-img-wrap .product-emoji {
+        font-size: 3rem;
+        line-height: 1;
+      }
+
+      /* Cart thumbnail */
+      .cart-item-img-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        overflow: hidden;
+        background: var(--surface2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        border: 1px solid var(--border);
+      }
+
+      .cart-item-thumb {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 4px;
+      }
+
+      .cart-item-img-wrap .cart-item-emoji {
+        font-size: 1.5rem;
+      }
+
+      /* ---------- PRODUCT CARD (adjusted for image) ---------- */
+      .product-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 22px 18px 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition),
+          border-color var(--transition);
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+      }
+
+      /* Top accent line — reveals on hover */
+      .product-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--orange), var(--amber));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+
+      .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(242, 110, 34, 0.3);
+      }
+
+      .product-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      /* Category badge in top-right */
+      .product-category-badge {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        font-size: 0.67rem;
+        font-weight: 700;
+        padding: 3px 9px;
+        border-radius: 20px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .product-emoji {
+        font-size: 2.6rem;
+        line-height: 1;
+        margin-bottom: 2px;
+      }
+
+      .product-name {
+        font-size: 1rem;
+        font-weight: 800;
+        color: var(--text);
+        line-height: 1.3;
+        padding-right: 60px; /* avoid overlap with badge */
+      }
+
+      .product-brand {
+        display: inline-flex;
+        align-items: center;
+        font-size: 0.74rem;
+        font-weight: 700;
+        color: var(--orange);
+        background: rgba(242, 110, 34, 0.08);
+        border: 1px solid rgba(242, 110, 34, 0.18);
+        padding: 3px 10px;
+        border-radius: 20px;
+        width: fit-content;
+      }
+
+      .product-desc {
+        font-size: 0.79rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        flex: 1;
+      }
+
+      .product-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        margin-top: auto;
+      }
+
+      .product-price {
+        font-family: "Playfair Display", serif;
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      /* Add to Cart button */
+      .btn-add {
+        background: linear-gradient(135deg, var(--orange), var(--amber));
+        border: none;
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 9px 15px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all var(--transition);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .btn-add:hover {
+        transform: scale(1.06);
+        box-shadow: 0 5px 16px var(--orange-glow);
+      }
+
+      .btn-add:active {
+        transform: scale(0.97);
+      }
+
+      /* "In Cart" state */
+      .btn-add.in-cart {
+        background: linear-gradient(135deg, var(--green), #5de88a);
+        box-shadow: 0 3px 10px rgba(62, 196, 109, 0.25);
+      }
+
+      /* ---------- TOAST NOTIFICATION ---------- */
+      .toast {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%) translateY(0);
+        background: var(--text);
+        color: var(--surface);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.88rem;
+        font-weight: 700;
+        padding: 13px 26px;
+        border-radius: 50px;
+        box-shadow: var(--shadow-lg);
+        z-index: 9999;
+        opacity: 0;
+        pointer-events: none;
+        transition:
+          opacity 0.3s ease,
+          transform 0.3s ease;
+        white-space: nowrap;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(-6px);
+      }
+
+      /* ---------- CART MODAL (slide-in from right) ---------- */
+      .cart-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 8000;
+        background: rgba(20, 14, 8, 0.5);
+        backdrop-filter: blur(5px);
+        display: flex;
+        align-items: flex-start;
+        justify-content: flex-end;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.28s ease;
+      }
+
+      .cart-overlay.open {
+        opacity: 1;
+        pointer-events: all;
+      }
+
+      .cart-drawer {
+        background: var(--surface);
+        width: 100%;
+        max-width: 420px;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        box-shadow: -8px 0 50px rgba(0, 0, 0, 0.22);
+        transform: translateX(100%);
+        transition: transform 0.28s ease;
+      }
+
+      .cart-overlay.open .cart-drawer {
+        transform: translateX(0);
+      }
+
+      /* Cart drawer header */
+      .cart-drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 22px 24px 18px;
+        border-bottom: 1px solid var(--border);
+        flex-shrink: 0;
+      }
+
+      .cart-drawer-header h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: var(--text);
+      }
+
+      .btn-close-cart {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 1rem;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all var(--transition);
+        font-family: "Outfit", sans-serif;
+      }
+
+      .btn-close-cart:hover {
+        background: var(--coral);
+        border-color: var(--coral);
+        color: #fff;
+      }
+
+      /* Empty cart state */
+      .cart-empty {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 28px;
+        text-align: center;
+        gap: 10px;
+      }
+
+      .cart-empty-emoji {
+        font-size: 3.8rem;
+      }
+
+      .cart-empty h4 {
+        font-family: "Playfair Display", serif;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .cart-empty p {
+        font-size: 0.83rem;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+
+      .btn-browse {
+        background: var(--surface2);
+        border: 1.5px solid var(--border);
+        color: var(--orange);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.84rem;
+        font-weight: 700;
+        padding: 10px 20px;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all var(--transition);
+        margin-top: 6px;
+      }
+
+      .btn-browse:hover {
+        background: var(--orange);
+        color: #fff;
+        border-color: var(--orange);
+      }
+
+      /* Cart items list */
+      .cart-items {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .cart-items::-webkit-scrollbar {
+        width: 5px;
+      }
+      .cart-items::-webkit-scrollbar-track {
+        background: var(--surface2);
+      }
+      .cart-items::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 4px;
+      }
+
+      .cart-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 13px 14px;
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        transition: border-color var(--transition);
+      }
+
+      .cart-item:hover {
+        border-color: rgba(242, 110, 34, 0.25);
+      }
+
+      .cart-item-emoji {
+        font-size: 1.7rem;
+        flex-shrink: 0;
+      }
+
+      .cart-item-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .cart-item-name {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .cart-item-brand {
+        font-size: 0.73rem;
+        color: var(--text-muted);
+        margin-top: 2px;
+      }
+
+      .cart-item-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+      }
+
+      .cart-item-price {
+        font-family: "Playfair Display", serif;
+        font-size: 0.97rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .cart-item-qty {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--orange);
+        background: rgba(242, 110, 34, 0.1);
+        border: 1px solid rgba(242, 110, 34, 0.2);
+        padding: 2px 8px;
+        border-radius: 20px;
+      }
+
+      .btn-remove {
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        width: 27px;
+        height: 27px;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all var(--transition);
+        font-family: "Outfit", sans-serif;
+        flex-shrink: 0;
+      }
+
+      .btn-remove:hover {
+        background: var(--coral);
+        border-color: var(--coral);
+        color: #fff;
+      }
+
+      /* Cart footer */
+      .cart-footer {
+        padding: 20px 24px 28px;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        flex-shrink: 0;
+      }
+
+      .cart-total-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      .cart-total-label {
+        font-size: 0.82rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+        color: var(--text-muted);
+      }
+
+      .cart-total-value {
+        font-family: "Playfair Display", serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--orange);
+      }
+
+      .cart-footer-btns {
+        display: flex;
+        gap: 10px;
+      }
+
+      .btn-clear {
+        flex: 1;
+        background: var(--surface2);
+        border: 1.5px solid var(--border);
+        color: var(--text-muted);
+        font-family: "Outfit", sans-serif;
+        font-size: 0.82rem;
+        font-weight: 700;
+        padding: 12px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all var(--transition);
+      }
+
+      .btn-clear:hover {
+        border-color: var(--coral);
+        color: var(--coral);
+      }
+
+      .btn-checkout {
+        flex: 2;
+        background: linear-gradient(135deg, var(--orange), var(--amber));
+        border: none;
+        color: #fff;
+        font-family: "Outfit", sans-serif;
+        font-size: 0.92rem;
+        font-weight: 800;
+        padding: 12px 20px;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        transition: all var(--transition);
+        box-shadow: 0 4px 14px var(--orange-glow);
+      }
+
+      .btn-checkout:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(242, 110, 34, 0.4);
+      }
+
+      /* ---------- FOOTER ---------- */
+      .shop-footer {
+        text-align: center;
+        padding: 22px;
+        color: var(--text-muted);
+        font-size: 0.76rem;
+        letter-spacing: 0.4px;
+        border-top: 1px solid var(--border);
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ---------- UTILITIES ---------- */
+      .hidden {
+        display: none !important;
+      }
+
+      /* ---------- RESPONSIVE ---------- */
+      @media (max-width: 700px) {
+        .product-grid {
+          grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+          gap: 14px;
+        }
+        .shop-main {
+          padding: 24px 16px 48px;
+        }
+        .filter-row {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .cart-drawer {
+          max-width: 100%;
+        }
+        .shop-hero {
+          padding: 36px 20px 32px;
+        }
+        .cart-footer-btns {
+          flex-direction: column;
+        }
+        .product-footer {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .btn-add {
+          width: 100%;
+          text-align: center;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .product-grid {
+          grid-template-columns: 1fr 1fr;
+          gap: 10px;
+        }
+        .shop-header-inner {
+          padding: 12px 16px;
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ======== HEADER ======== -->
+    <header class="shop-header">
+      <div class="shop-header-inner">
+        <!-- Back button -->
+        <a href="index.html" class="btn-back">← Dashboard</a>
+
+        <!-- Title -->
+        <div class="shop-header-title">
+          <img
+            src="shop/logo.png"
+            alt="GymBro Shop"
+            class="shop-header-logo"
+            onerror="
+              this.style.display = 'none';
+              document.getElementById('shopLogoFallback').style.display =
+                'block';
+            "
+          />
+          <h1 id="shopLogoFallback" style="display: none">🛍 GymBro Shop</h1>
+          <span class="shop-header-tagline"
+            >— India's top supplement brands</span
+          >
+        </div>
+
+        <!-- Dark mode toggle -->
+        <button class="btn-theme" id="themeBtn" onclick="toggleTheme()">
+          🌙 Dark
+        </button>
+
+        <!-- Cart button -->
+        <button class="btn-cart-header" onclick="openCart()">
+          🛒 Cart
+          <span class="cart-count-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ======== HERO BANNER ======== -->
+    <div class="shop-hero">
+      <img
+        src="shop/banner.png"
+        class="shop-hero-img"
+        onerror="this.style.display = 'none'"
+      />
+      <div class="shop-hero-content"></div>
+    </div>
+
+    <!-- ======== MAIN CONTENT ======== -->
+    <main class="shop-main">
+      <!-- FILTER BAR -->
+      <div class="filter-bar">
+        <p class="filter-bar-title">Filter Products</p>
+
+        <!-- Category row -->
+        <div class="filter-row">
+          <span class="filter-label">Category</span>
+          <div class="filter-pills" id="categoryFilters">
+            <button
+              class="filter-pill active"
+              data-cat="all"
+              onclick="filterCat(this, 'all')"
+            >
+              All
+            </button>
+            <button
+              class="filter-pill"
+              data-cat="Protein"
+              onclick="filterCat(this, 'Protein')"
+            >
+              Protein
+            </button>
+            <button
+              class="filter-pill"
+              data-cat="Creatine"
+              onclick="filterCat(this, 'Creatine')"
+            >
+              Creatine
+            </button>
+            <button
+              class="filter-pill"
+              data-cat="Pre Workout"
+              onclick="filterCat(this, 'Pre Workout')"
+            >
+              Pre Workout
+            </button>
+            <button
+              class="filter-pill"
+              data-cat="BCAA"
+              onclick="filterCat(this, 'BCAA')"
+            >
+              BCAA
+            </button>
+            <button
+              class="filter-pill"
+              data-cat="Vitamins"
+              onclick="filterCat(this, 'Vitamins')"
+            >
+              Vitamins
+            </button>
+            <button
+              class="filter-pill"
+              data-cat="Bars"
+              onclick="filterCat(this, 'Bars')"
+            >
+              Bars
+            </button>
+          </div>
+        </div>
+
+        <!-- Brand row -->
+        <div class="filter-row">
+          <span class="filter-label">Brand</span>
+          <div class="filter-pills" id="brandFilters">
+            <button
+              class="filter-pill active"
+              data-brand="all"
+              onclick="filterBrand(this, 'all')"
+            >
+              All Brands
+            </button>
+            <button
+              class="filter-pill"
+              data-brand="MuscleBlaze"
+              onclick="filterBrand(this, 'MuscleBlaze')"
+            >
+              MuscleBlaze
+            </button>
+            <button
+              class="filter-pill"
+              data-brand="Optimum Nutrition"
+              onclick="filterBrand(this, 'Optimum Nutrition')"
+            >
+              ON
+            </button>
+            <button
+              class="filter-pill"
+              data-brand="MyProtein"
+              onclick="filterBrand(this, 'MyProtein')"
+            >
+              MyProtein
+            </button>
+            <button
+              class="filter-pill"
+              data-brand="BigMuscles"
+              onclick="filterBrand(this, 'BigMuscles')"
+            >
+              BigMuscles
+            </button>
+            <button
+              class="filter-pill"
+              data-brand="HealthKart"
+              onclick="filterBrand(this, 'HealthKart')"
+            >
+              HealthKart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESULTS COUNT -->
+      <div class="results-row">
+        <p class="results-count">
+          Showing <span id="resultsCount">34</span> products
+        </p>
+      </div>
+
+      <!-- PRODUCT GRID — filled by JS -->
+      <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <!-- ======== CART DRAWER ======== -->
+    <div
+      class="cart-overlay"
+      id="cartOverlay"
+      onclick="handleOverlayClick(event)"
+    >
+      <div class="cart-drawer">
+        <!-- Drawer header -->
+        <div class="cart-drawer-header">
+          <h3>🛒 Your Cart</h3>
+          <button class="btn-close-cart" onclick="closeCart()">✕</button>
+        </div>
+
+        <!-- Empty state -->
+        <div class="cart-empty" id="cartEmpty">
+          <span class="cart-empty-emoji">🛍</span>
+          <h4>Your cart is empty!</h4>
+          <p>Browse the products and add supplements to get started.</p>
+          <button class="btn-browse" onclick="closeCart()">
+            Browse Products
+          </button>
+        </div>
+
+        <!-- Items (shown when cart has items) -->
+        <div class="cart-items hidden" id="cartItems"></div>
+
+        <!-- Footer (shown when cart has items) -->
+        <div class="cart-footer hidden" id="cartFooter">
+          <div class="cart-total-row">
+            <span class="cart-total-label">Total</span>
+            <span class="cart-total-value" id="cartTotal">₹0</span>
+          </div>
+          <div class="cart-footer-btns">
+            <button class="btn-clear" onclick="clearCart()">
+              🗑 Clear Cart
+            </button>
+            <button class="btn-checkout" onclick="checkout()">
+              Checkout →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== TOAST ======== -->
+    <div class="toast" id="toast">🛒 Added to cart!</div>
+
+    <!-- ======== FOOTER ======== -->
+    <footer class="shop-footer">
+      <p>GymBro Shop &copy; 2026 — All prices in INR ₹</p>
+    </footer>
+
+    <!-- ======== SHOP SCRIPT (inline — self-contained) ======== -->
+    <script>
+      // ================================================
+      // SHOP PAGE SCRIPT
+      // All logic is self-contained here (no external deps)
+      // ================================================
+
+      // ---- PRODUCT DATA ----
+      var products = [
+        // PROTEIN
+        {
+          id: 1,
+          name: "Whey Protein",
+          brand: "MuscleBlaze",
+          price: 2499,
+          category: "Protein",
+          img: "shop/mb-whey.jpg",
+          emoji: "💪",
+          desc: "Raw Whey Concentrate — 24g protein/serving",
+        },
+        {
+          id: 2,
+          name: "Gold Standard Whey",
+          brand: "Optimum Nutrition",
+          price: 3799,
+          category: "Protein",
+          img: "shop/on-gold-whey.jpg",
+          emoji: "🥇",
+          desc: "100% Whey — 24g protein, 5.5g BCAAs/serving",
+        },
+        {
+          id: 3,
+          name: "Impact Whey Protein",
+          brand: "MyProtein",
+          price: 2199,
+          category: "Protein",
+          img: "shop/mp-impact.jpg",
+          emoji: "⚡",
+          desc: "Pure Whey — 21g protein/serving, low sugar",
+        },
+        {
+          id: 4,
+          name: "Bigmuscles Whey",
+          brand: "BigMuscles",
+          price: 1899,
+          category: "Protein",
+          img: "shop/bm-whey.jpg",
+          emoji: "🏋️",
+          desc: "Premium Whey Protein — 25g protein/serving",
+        },
+        {
+          id: 5,
+          name: "HK Whey Active",
+          brand: "HealthKart",
+          price: 1699,
+          category: "Protein",
+          img: "shop/hk-whey.jpg",
+          emoji: "🔥",
+          desc: "Certified Whey — 23g protein/serving, trusted brand",
+        },
+        {
+          id: 18,
+          name: "Biozyme Whey",
+          brand: "MuscleBlaze",
+          price: 3299,
+          category: "Protein",
+          img: "shop/mb-biozyme.jpg",
+          emoji: "🧬",
+          desc: "Enzyme-enhanced absorption — 27g protein/serving",
+        },
+        {
+          id: 19,
+          name: "Casein Protein",
+          brand: "Optimum Nutrition",
+          price: 4199,
+          category: "Protein",
+          img: "shop/on-casein.jpg",
+          emoji: "🌙",
+          desc: "Slow-release night protein — 24g per serving",
+        },
+        {
+          id: 20,
+          name: "Iso Pro Whey Isolate",
+          brand: "BigMuscles",
+          price: 2799,
+          category: "Protein",
+          img: "shop/bm-iso.jpg",
+          emoji: "💎",
+          desc: "Whey Isolate — 30g protein, zero sugar, zero fat",
+        },
+        {
+          id: 21,
+          name: "THE Whey",
+          brand: "MyProtein",
+          price: 3499,
+          category: "Protein",
+          img: "shop/mp-the-whey.jpg",
+          emoji: "⭐",
+          desc: "Ultra-premium blend — 25g protein, added leucine",
+        },
+        {
+          id: 22,
+          name: "Plant Protein",
+          brand: "HealthKart",
+          price: 1999,
+          category: "Protein",
+          img: "shop/hk-plant.jpg",
+          emoji: "🌱",
+          desc: "Vegan blend — Pea + Brown Rice, 20g protein/serving",
+        },
+        // CREATINE
+        {
+          id: 6,
+          name: "Creatine Monohydrate",
+          brand: "MuscleBlaze",
+          price: 699,
+          category: "Creatine",
+          img: "shop/mb-creatine.jpg",
+          emoji: "⚗️",
+          desc: "Pure Creatine — 3g per serving, unflavoured",
+        },
+        {
+          id: 7,
+          name: "Micronized Creatine",
+          brand: "Optimum Nutrition",
+          price: 899,
+          category: "Creatine",
+          img: "shop/on-creatine.jpg",
+          emoji: "🧪",
+          desc: "Micronized for faster absorption — 5g/serving",
+        },
+        {
+          id: 8,
+          name: "Creatine Monohydrate",
+          brand: "MyProtein",
+          price: 599,
+          category: "Creatine",
+          img: "shop/mp-creatine.jpg",
+          emoji: "💡",
+          desc: "100% Pure Creatine — unflavoured, dissolves easily",
+        },
+        {
+          id: 9,
+          name: "Hardcore Creatine",
+          brand: "BigMuscles",
+          price: 749,
+          category: "Creatine",
+          img: "shop/bm-creatine.jpg",
+          emoji: "💥",
+          desc: "Advanced Creatine Matrix — 5g per serving",
+        },
+        {
+          id: 23,
+          name: "Creatine HCl",
+          brand: "HealthKart",
+          price: 849,
+          category: "Creatine",
+          img: "shop/hk-creatine.jpg",
+          emoji: "🔬",
+          desc: "Hydrochloride form — better solubility, no loading",
+        },
+        {
+          id: 24,
+          name: "Creapure Creatine",
+          brand: "MyProtein",
+          price: 1199,
+          category: "Creatine",
+          img: "shop/mp-creapure.jpg",
+          emoji: "🏅",
+          desc: "German-grade Creapure® — 5g pure creatine/serving",
+        },
+        // PRE WORKOUT
+        {
+          id: 10,
+          name: "Fury Pre Workout",
+          brand: "MuscleBlaze",
+          price: 1299,
+          category: "Pre Workout",
+          img: "shop/mb-fury.jpg",
+          emoji: "🚀",
+          desc: "High-stimulant — 200mg caffeine, beta-alanine",
+        },
+        {
+          id: 11,
+          name: "Gold Standard Pre",
+          brand: "Optimum Nutrition",
+          price: 1799,
+          category: "Pre Workout",
+          img: "shop/on-pre.jpg",
+          emoji: "⭐",
+          desc: "Focus + energy blend — caffeine + creatine per scoop",
+        },
+        {
+          id: 12,
+          name: "THE Pre Workout",
+          brand: "MyProtein",
+          price: 1499,
+          category: "Pre Workout",
+          img: "shop/mp-pre.jpg",
+          emoji: "🎯",
+          desc: "Clinically dosed — 200mg caffeine, 3g L-citrulline",
+        },
+        {
+          id: 13,
+          name: "Xtreme Pre Workout",
+          brand: "HealthKart",
+          price: 999,
+          category: "Pre Workout",
+          img: "shop/hk-pre.jpg",
+          emoji: "⚡",
+          desc: "Energy + pump formula — electrolytes and BCAAs",
+        },
+        {
+          id: 25,
+          name: "Lit Pre Workout",
+          brand: "BigMuscles",
+          price: 1399,
+          category: "Pre Workout",
+          img: "shop/bm-lit.jpg",
+          emoji: "🔥",
+          desc: "Explosive energy — 250mg caffeine, taurine, citrulline",
+        },
+        {
+          id: 26,
+          name: "Black Magic Pre",
+          brand: "MuscleBlaze",
+          price: 1599,
+          category: "Pre Workout",
+          img: "shop/mb-black.jpg",
+          emoji: "🖤",
+          desc: "Stim-heavy formula — 300mg caffeine, 6g citrulline",
+        },
+        // BCAA & EAA
+        {
+          id: 27,
+          name: "BCAA Pro 2:1:1",
+          brand: "MuscleBlaze",
+          price: 999,
+          category: "BCAA",
+          img: "shop/mb-bcaa.jpg",
+          emoji: "💊",
+          desc: "Intra-workout — 5g BCAAs, electrolytes, zero sugar",
+        },
+        {
+          id: 28,
+          name: "EAA Energy",
+          brand: "MyProtein",
+          price: 1199,
+          category: "BCAA",
+          img: "shop/mp-eaa.jpg",
+          emoji: "🧃",
+          desc: "All 9 essential amino acids + caffeine boost",
+        },
+        {
+          id: 29,
+          name: "BCAA 6000",
+          brand: "Optimum Nutrition",
+          price: 1499,
+          category: "BCAA",
+          img: "shop/on-bcaa.jpg",
+          emoji: "💉",
+          desc: "6g BCAAs per serving, 2:1:1 ratio, Vitamin B6",
+        },
+        {
+          id: 30,
+          name: "BCAA Xplode",
+          brand: "HealthKart",
+          price: 799,
+          category: "BCAA",
+          img: "shop/hk-bcaa.jpg",
+          emoji: "🌊",
+          desc: "Tropical flavoured — 7g BCAAs + glutamine",
+        },
+        // VITAMINS
+        {
+          id: 31,
+          name: "Multivitamin Sport",
+          brand: "HealthKart",
+          price: 549,
+          category: "Vitamins",
+          img: "shop/hk-multi.jpg",
+          emoji: "🌟",
+          desc: "25 essential vitamins & minerals for active athletes",
+        },
+        {
+          id: 32,
+          name: "Vitamin D3 + K2",
+          brand: "MuscleBlaze",
+          price: 449,
+          category: "Vitamins",
+          img: "shop/mb-vitd.jpg",
+          emoji: "☀️",
+          desc: "Bone & muscle support — 2000IU D3 + 45mcg K2",
+        },
+        {
+          id: 33,
+          name: "Omega 3 Fish Oil",
+          brand: "Optimum Nutrition",
+          price: 699,
+          category: "Vitamins",
+          img: "shop/on-omega.jpg",
+          emoji: "🐟",
+          desc: "EPA + DHA blend — heart & joint health support",
+        },
+        // BARS
+        {
+          id: 14,
+          name: "Protein Bar (Box of 6)",
+          brand: "MuscleBlaze",
+          price: 599,
+          category: "Bars",
+          img: "shop/mb-bar.jpg",
+          emoji: "🍫",
+          desc: "Choco Fudge — 20g protein, 250 kcal per bar",
+        },
+        {
+          id: 15,
+          name: "Layered Bar (Box of 12)",
+          brand: "MyProtein",
+          price: 1199,
+          category: "Bars",
+          img: "shop/mp-bar.jpg",
+          emoji: "🍬",
+          desc: "36g protein, real chocolate coating",
+        },
+        {
+          id: 16,
+          name: "HK Protein Bar (Box of 6)",
+          brand: "HealthKart",
+          price: 449,
+          category: "Bars",
+          img: "shop/hk-bar.jpg",
+          emoji: "🥜",
+          desc: "Peanut butter — 15g protein, no added sugar",
+        },
+        {
+          id: 17,
+          name: "Raw Protein Bar (Box of 6)",
+          brand: "BigMuscles",
+          price: 499,
+          category: "Bars",
+          img: "shop/bm-bar.jpg",
+          emoji: "💪",
+          desc: "High fibre — 18g protein, low GI formula",
+        },
+        {
+          id: 34,
+          name: "Quest Bar (Box of 12)",
+          brand: "Optimum Nutrition",
+          price: 2199,
+          category: "Bars",
+          img: "shop/on-quest.jpg",
+          emoji: "🎉",
+          desc: "21g protein, only 4g net carbs, 12 flavours",
+        },
+      ];
+
+      // ---- CART STATE ----
+      var cart = [];
+
+      // ---- FILTER STATE ----
+      var activeCat = "all";
+      var activeBrand = "all";
+
+      // ---- THEME ----
+      function toggleTheme() {
+        document.body.classList.toggle("dark");
+        var isDark = document.body.classList.contains("dark");
+        localStorage.setItem("gymBroShopTheme", isDark ? "dark" : "light");
+        document.getElementById("themeBtn").textContent = isDark
+          ? "☀️ Light"
+          : "🌙 Dark";
+      }
+
+      function loadTheme() {
+        var saved = localStorage.getItem("gymBroShopTheme");
+        // Also respect the main app's dark mode setting
+        var mainTheme = localStorage.getItem("darkMode");
+        if (saved === "dark" || mainTheme === "on") {
+          document.body.classList.add("dark");
+          document.getElementById("themeBtn").textContent = "☀️ Light";
+        }
+      }
+
+      // ---- CART: LOAD & SAVE ----
+      function loadCart() {
+        var saved = localStorage.getItem("gymBroCart");
+        cart = saved ? JSON.parse(saved) : [];
+      }
+
+      function saveCart() {
+        localStorage.setItem("gymBroCart", JSON.stringify(cart));
+      }
+
+      // ---- CART: ADD ----
+      function addToCart(id) {
+        var product = products.find(function (p) {
+          return p.id === id;
+        });
+        if (!product) return;
+
+        var existing = cart.find(function (item) {
+          return item.id === id;
+        });
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({
+            id: product.id,
+            name: product.name,
+            brand: product.brand,
+            price: product.price,
+            emoji: product.emoji,
+            img: product.img,
+            qty: 1,
+          });
+        }
+
+        saveCart();
+        updateBadge();
+        renderGrid(); // refresh "In Cart" buttons
+        showToast("🛒 Added to cart!");
+      }
+
+      // ---- CART: REMOVE ----
+      function removeFromCart(id) {
+        cart = cart.filter(function (item) {
+          return item.id !== id;
+        });
+        saveCart();
+        updateBadge();
+        renderGrid();
+        renderCartDrawer();
+      }
+
+      // ---- CART: CLEAR ----
+      function clearCart() {
+        cart = [];
+        saveCart();
+        updateBadge();
+        renderGrid();
+        renderCartDrawer();
+      }
+
+      // ---- CART: TOTALS ----
+      function getCartCount() {
+        return cart.reduce(function (n, i) {
+          return n + i.qty;
+        }, 0);
+      }
+
+      function getCartTotal() {
+        return cart.reduce(function (t, i) {
+          return t + i.price * i.qty;
+        }, 0);
+      }
+
+      // ---- BADGE ----
+      function updateBadge() {
+        var badge = document.getElementById("cartBadge");
+        var count = getCartCount();
+        badge.textContent = count;
+        if (count > 0) badge.classList.add("visible");
+        else badge.classList.remove("visible");
+      }
+
+      // ---- TOAST ----
+      function showToast(msg) {
+        var toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        setTimeout(function () {
+          toast.classList.remove("show");
+        }, 1800);
+      }
+
+      // ---- FILTER HANDLERS ----
+      function filterCat(btn, cat) {
+        activeCat = cat;
+        // Update active pill
+        document
+          .querySelectorAll("#categoryFilters .filter-pill")
+          .forEach(function (b) {
+            b.classList.remove("active");
+          });
+        btn.classList.add("active");
+        renderGrid();
+      }
+
+      function filterBrand(btn, brand) {
+        activeBrand = brand;
+        document
+          .querySelectorAll("#brandFilters .filter-pill")
+          .forEach(function (b) {
+            b.classList.remove("active");
+          });
+        btn.classList.add("active");
+        renderGrid();
+      }
+
+      // ---- RENDER PRODUCT GRID ----
+      function renderGrid() {
+        var grid = document.getElementById("productGrid");
+        var countEl = document.getElementById("resultsCount");
+
+        // Apply filters
+        var filtered = products.filter(function (p) {
+          var catOk = activeCat === "all" || p.category === activeCat;
+          var brandOk = activeBrand === "all" || p.brand === activeBrand;
+          return catOk && brandOk;
+        });
+
+        countEl.textContent = filtered.length;
+
+        if (filtered.length === 0) {
+          grid.innerHTML =
+            '<div class="no-results"><span class="no-results-icon">🔍</span>No products found.<br>Try a different filter combination.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(function (p) {
+            var inCart = cart.find(function (item) {
+              return item.id === p.id;
+            });
+            var btnLabel = inCart
+              ? "✓ In Cart (" + inCart.qty + ")"
+              : "Add to Cart 🛒";
+            var btnClass = "btn-add" + (inCart ? " in-cart" : "");
+
+            var imgHtml =
+              '<div class="product-img-wrap">' +
+              '<img src="' +
+              p.img +
+              '" alt="' +
+              p.name +
+              '" class="product-img" ' +
+              "onerror=\"this.style.display='none';this.nextSibling.style.display='block'\">" +
+              '<span class="product-emoji" style="display:none">' +
+              p.emoji +
+              "</span>" +
+              "</div>";
+
+            return (
+              '<div class="product-card">' +
+              '<span class="product-category-badge">' +
+              p.category +
+              "</span>" +
+              imgHtml +
+              '<p class="product-name">' +
+              p.name +
+              "</p>" +
+              '<span class="product-brand">' +
+              p.brand +
+              "</span>" +
+              '<p class="product-desc">' +
+              p.desc +
+              "</p>" +
+              '<div class="product-footer">' +
+              '<span class="product-price">₹' +
+              p.price.toLocaleString("en-IN") +
+              "</span>" +
+              '<button class="' +
+              btnClass +
+              '" onclick="addToCart(' +
+              p.id +
+              ')">' +
+              btnLabel +
+              "</button>" +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
+      // ---- RENDER CART DRAWER CONTENTS ----
+      function renderCartDrawer() {
+        var emptyEl = document.getElementById("cartEmpty");
+        var itemsEl = document.getElementById("cartItems");
+        var footerEl = document.getElementById("cartFooter");
+        var totalEl = document.getElementById("cartTotal");
+
+        if (cart.length === 0) {
+          emptyEl.classList.remove("hidden");
+          itemsEl.classList.add("hidden");
+          footerEl.classList.add("hidden");
+          return;
+        }
+
+        emptyEl.classList.add("hidden");
+        itemsEl.classList.remove("hidden");
+        footerEl.classList.remove("hidden");
+
+        // Build item rows
+        itemsEl.innerHTML = cart
+          .map(function (item) {
+            var thumbHtml = item.img
+              ? '<img src="' +
+                item.img +
+                '" alt="' +
+                item.name +
+                '" class="cart-item-thumb" onerror="this.style.display=\'none\';this.nextSibling.style.display=\'block\'"><span class="cart-item-emoji" style="display:none">' +
+                item.emoji +
+                "</span>"
+              : '<span class="cart-item-emoji">' + item.emoji + "</span>";
+            return (
+              '<div class="cart-item">' +
+              '<div class="cart-item-img-wrap">' +
+              thumbHtml +
+              "</div>" +
+              '<div class="cart-item-info">' +
+              '<p class="cart-item-name">' +
+              item.name +
+              "</p>" +
+              '<p class="cart-item-brand">' +
+              item.brand +
+              "</p>" +
+              "</div>" +
+              '<div class="cart-item-right">' +
+              '<span class="cart-item-price">₹' +
+              (item.price * item.qty).toLocaleString("en-IN") +
+              "</span>" +
+              '<span class="cart-item-qty">x' +
+              item.qty +
+              "</span>" +
+              '<button class="btn-remove" onclick="removeFromCart(' +
+              item.id +
+              ')" title="Remove">✕</button>' +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+
+        totalEl.textContent = "₹" + getCartTotal().toLocaleString("en-IN");
+      }
+
+      // ---- CART OPEN / CLOSE ----
+      function openCart() {
+        renderCartDrawer();
+        document.getElementById("cartOverlay").classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeCart() {
+        document.getElementById("cartOverlay").classList.remove("open");
+        document.body.style.overflow = "";
+      }
+
+      // Close if user clicks the dark backdrop (not the drawer itself)
+      function handleOverlayClick(e) {
+        if (e.target === document.getElementById("cartOverlay")) closeCart();
+      }
+
+      // ---- CHECKOUT ----
+      function checkout() {
+        var count = getCartCount();
+        if (count === 0) return;
+
+        var confirmed = confirm(
+          "Order Summary\n\n" +
+            count +
+            " item(s) in cart\n" +
+            "Total: ₹" +
+            getCartTotal().toLocaleString("en-IN") +
+            "\n\n" +
+            "Place order? ",
+        );
+
+        if (confirmed) {
+          clearCart();
+          closeCart();
+          showToast("Order placed! Thanks for shopping!");
+        }
+      }
+
+      // ---- INIT ----
+      document.addEventListener("DOMContentLoaded", function () {
+        loadTheme();
+        loadCart();
+        updateBadge();
+        renderGrid();
+      });
+    </script>
+  </body>
+</html>

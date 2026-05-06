@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymBro: Your Daily Fitness Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/png" href="favicon.png" />
+  </head>
+  <body>
+    <!-- ======== LOGIN SCREEN ======== -->
+    <!-- Shown when user is not logged in; hidden after successful login -->
+    <div id="loginScreen" class="login-screen">
+      <div class="login-card">
+        <!-- Logo image replaces old emoji + text heading -->
+        <div class="login-logo">
+          <img src="logo.png" alt="GymBro Logo" class="login-logo-img" />
+        </div>
+        <p class="login-sub">Your Daily Fitness Dashboard</p>
+
+        <div class="login-form">
+          <div class="field-group">
+            <label for="loginUsername">Username</label>
+            <input
+              type="text"
+              id="loginUsername"
+              placeholder="Enter username"
+              autocomplete="off"
+            />
+          </div>
+          <div class="field-group">
+            <label for="loginPassword">Password</label>
+            <input
+              type="password"
+              id="loginPassword"
+              placeholder="Enter password"
+            />
+          </div>
+          <p class="login-error hidden" id="loginError">
+            ⚠️ Please fill in both fields.
+          </p>
+          <button class="btn-primary login-btn" onclick="handleLogin()">
+            Enter Dashboard
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======== APP WRAPPER (hidden until logged in) ======== -->
+    <div id="appWrapper" class="hidden">
+      <!-- ======== HEADER ======== -->
+      <header>
+        <div class="header-inner">
+          <div class="brand">
+            <img src="logo.png" alt="Gym Bro" class="brand-logo" />
+          </div>
+
+          <!-- Welcome message shown after login -->
+          <span class="welcome-msg" id="welcomeMsg"></span>
+
+          <button
+            id="darkModeBtn"
+            onclick="toggleDarkMode()"
+            aria-label="Toggle dark mode"
+          >
+            <span id="modeIcon">🌙</span>
+            <span id="modeLabel">Dark Mode</span>
+          </button>
+
+          <!-- Logout button — clears login data -->
+          <button class="btn-logout" onclick="handleLogout()" title="Log out">
+            Logout
+          </button>
+        </div>
+        <div class="header-stripe"></div>
+      </header>
+
+      <!-- ======== NAVIGATION BAR ======== -->
+      <nav id="mainNav">
+        <div class="nav-inner">
+          <button
+            class="nav-hamburger"
+            id="navHamburger"
+            onclick="toggleMobileNav()"
+            aria-label="Toggle navigation"
+          >
+            <span></span><span></span><span></span>
+          </button>
+          <ul class="nav-links" id="navLinks">
+            <li>
+              <a
+                href="#section-dashboard"
+                class="nav-link active"
+                onclick="setActiveNav(this)"
+                ><span class="nav-icon"></span> Dashboard</a
+              >
+            </li>
+            <li>
+              <a
+                href="#section-profile"
+                class="nav-link"
+                onclick="setActiveNav(this)"
+                ><span class="nav-icon"></span> Profile</a
+              >
+            </li>
+            <li>
+              <a
+                href="#section-planner"
+                class="nav-link"
+                onclick="setActiveNav(this)"
+                ><span class="nav-icon"></span> Workout</a
+              >
+            </li>
+            <li>
+              <a
+                href="#section-health"
+                class="nav-link"
+                onclick="setActiveNav(this)"
+                ><span class="nav-icon"></span> Health</a
+              >
+            </li>
+            <li>
+              <a
+                href="#section-exercises"
+                class="nav-link"
+                onclick="setActiveNav(this)"
+                ><span class="nav-icon"></span> Exercises</a
+              >
+            </li>
+            <li>
+              <a
+                href="#section-motivation"
+                class="nav-link"
+                onclick="setActiveNav(this)"
+                ><span class="nav-icon"></span> Motivation</a
+              >
+            </li>
+            <li>
+              <a
+                href="shop.html"
+                class="nav-link nav-link-shop"
+                ><span class="nav-icon"></span> 🛍 Shop</a
+              >
+            </li>
+          </ul>
+        </div>
+      </nav>
+
+      <!-- ======== TOAST NOTIFICATION ======== -->
+      <div id="toast" class="toast hidden">✅ Done!</div>
+
+      <!-- ======== MAIN ======== -->
+      <main>
+        <!-- DASHBOARD CARDS -->
+        <section
+          id="section-dashboard"
+          class="dashboard-grid"
+          aria-label="Dashboard summary"
+        >
+          <div class="dash-card card" id="exerciseCard">
+            <div class="dash-card-top">
+              <span class="dash-icon">🏋️</span>
+              <span class="dash-tag">Today</span>
+            </div>
+            <p class="dash-label">Exercises Planned</p>
+            <div class="dash-value-row">
+              <span class="dash-value" id="exerciseCount">0</span>
+              <div class="mini-bar-wrap">
+                <div class="mini-bar" id="miniBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-card card" id="dateCard">
+            <div class="dash-card-top">
+              <span class="dash-icon">📅</span>
+              <span class="dash-tag">Live</span>
+            </div>
+            <p class="dash-label">Today's Date</p>
+            <p class="dash-date" id="todayDate">—</p>
+          </div>
+        </section>
+
+        <!-- PROFILE CARD -->
+        <section
+          id="section-profile"
+          class="card profile-card"
+          aria-label="User profile"
+        >
+          <!-- Username welcome banner — populated from localStorage on load -->
+          <div
+            class="profile-username-welcome"
+            id="profileUsernameWelcome"
+          ></div>
+          <div class="section-header">
+            <div>
+              <h2>My Profile</h2>
+              <p class="section-sub">Your personal fitness identity</p>
+            </div>
+            <span class="profile-saved-badge hidden" id="profileSavedBadge"
+              >✔ Saved</span
+            >
+          </div>
+
+          <div class="profile-form">
+            <div class="field-group">
+              <label for="profileName">Full Name</label>
+              <input
+                type="text"
+                id="profileName"
+                placeholder="Enter username"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field-group">
+              <label for="profileAge">Age</label>
+              <input
+                type="number"
+                id="profileAge"
+                placeholder="e.g. 25"
+                min="5"
+                max="120"
+              />
+            </div>
+            <div class="field-group">
+              <label for="profileGender">Gender</label>
+              <select id="profileGender">
+                <option value="">— Select —</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="profileGoal">Fitness Goal</label>
+              <select id="profileGoal">
+                <option value="">— Select —</option>
+                <option value="Lose Weight">Lose Weight</option>
+                <option value="Build Muscle">Build Muscle</option>
+                <option value="Improve Endurance">Improve Endurance</option>
+                <option value="Stay Active">Stay Active</option>
+                <option value="Flexibility">Flexibility</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="saveProfile()">
+              Save Profile
+            </button>
+          </div>
+
+          <div class="profile-display hidden" id="profileDisplay">
+            <div class="profile-avatar" id="profileAvatar">?</div>
+            <div class="profile-info">
+              <h3 id="profileDisplayName">—</h3>
+              <div class="profile-pills">
+                <span class="profile-pill" id="profileDisplayAge"></span>
+                <span class="profile-pill" id="profileDisplayGender"></span>
+                <span
+                  class="profile-pill goal-pill"
+                  id="profileDisplayGoal"
+                ></span>
+              </div>
+            </div>
+            <button class="btn-ghost" onclick="editProfile()">✏ Edit</button>
+          </div>
+        </section>
+
+        <!-- WORKOUT PLANNER -->
+        <section
+          id="section-planner"
+          class="card planner-card"
+          aria-label="Workout planner"
+        >
+          <div class="section-header">
+            <div>
+              <h2>Workout Planner</h2>
+              <p class="section-sub">Build your daily routine</p>
+            </div>
+            <button
+              class="btn-ghost"
+              onclick="clearAll()"
+              title="Remove all exercises from this plan"
+            >
+              🗑 Clear Plan
+            </button>
+          </div>
+
+          <!-- PRESET WORKOUT PLAN BUTTONS -->
+          <!-- Clicking these auto-fills the exercise list with a predefined set -->
+          <div class="preset-section">
+            <p class="preset-label">⚡ Quick Start — Load a Preset Plan:</p>
+            <div class="preset-buttons">
+              <button class="btn-preset" onclick="loadPreset('pushPullLegs')">
+                Push Pull Legs
+              </button>
+              <button class="btn-preset" onclick="loadPreset('upperLower')">
+                Upper Lower Split
+              </button>
+              <button
+                class="btn-preset"
+                onclick="loadPreset('fullBodyBeginner')"
+              >
+                Full Body Beginner
+              </button>
+              <button class="btn-preset" onclick="loadPreset('broSplit')">
+                Bro Split
+              </button>
+              <button class="btn-preset" onclick="loadPreset('cardioCore')">
+                Cardio + Core
+              </button>
+              <button
+                class="btn-preset"
+                onclick="loadPreset('homeNoEquipment')"
+              >
+                Home No Equipment
+              </button>
+              <button class="btn-preset" onclick="loadPreset('strengthPower')">
+                Strength &amp; Power
+              </button>
+              <button class="btn-preset" onclick="loadPreset('fatBurn')">
+                Fat Burn HIIT
+              </button>
+              <button
+                class="btn-preset"
+                onclick="loadPreset('yogaFlexibility')"
+              >
+                Yoga &amp; Flexibility
+              </button>
+              <button class="btn-preset" onclick="loadPreset('athleticSports')">
+                Athletic Performance
+              </button>
+            </div>
+          </div>
+
+          <!-- PLAN TABS -->
+          <div class="plan-tabs-wrapper">
+            <div class="plan-tabs" id="planTabs"></div>
+            <button
+              class="btn-new-plan"
+              onclick="createNewPlan()"
+              title="Add a new workout plan"
+            >
+              + New Plan
+            </button>
+          </div>
+
+          <!-- EXERCISE FORM -->
+          <div class="workout-form">
+            <div class="field-group">
+              <label for="exerciseName">Exercise Name</label>
+              <input
+                type="text"
+                id="exerciseName"
+                placeholder="e.g. Bench Press"
+                autocomplete="off"
+              />
+            </div>
+            <div class="field-group">
+              <label for="sets">Sets</label>
+              <input type="number" id="sets" placeholder="4" min="1" max="99" />
+            </div>
+            <div class="field-group">
+              <label for="reps">Reps</label>
+              <input
+                type="number"
+                id="reps"
+                placeholder="12"
+                min="1"
+                max="999"
+              />
+            </div>
+            <div class="field-group">
+              <label for="difficulty">Difficulty</label>
+              <select id="difficulty">
+                <option value="Beginner">🟢 Beginner</option>
+                <option value="Intermediate" selected>🟡 Intermediate</option>
+                <option value="Advanced">🔴 Advanced</option>
+              </select>
+            </div>
+            <button class="btn-primary" onclick="addExercise()">
+              + Add Exercise
+            </button>
+          </div>
+
+          <!-- EXERCISE LIST -->
+          <div id="workoutListWrap">
+            <div id="emptyState" class="empty-state">
+              <span class="empty-icon"> </span>
+              <p>
+                No exercises yet. Add your first exercise or load a preset
+                above!
+              </p>
+            </div>
+            <table id="workoutTable" class="workout-table hidden">
+              <thead>
+                <tr>
+                  <th>Done</th>
+                  <th>#</th>
+                  <th>Exercise</th>
+                  <th>Sets</th>
+                  <th>Reps</th>
+                  <th>Difficulty</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="workoutBody"></tbody>
+            </table>
+          </div>
+
+          <!-- ======== PROGRESS BAR ======== -->
+          <!-- Shows how many exercises have been marked as done -->
+          <div class="progress-section hidden" id="progressSection">
+            <div class="progress-header">
+              <span class="progress-label">Today's Progress</span>
+              <span class="progress-text" id="progressText">0 / 0 done</span>
+            </div>
+            <!-- The outer bar is the grey track; the inner bar fills up in green -->
+            <div class="progress-container">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <p class="progress-percent" id="progressPercent">0% Complete</p>
+          </div>
+        </section>
+
+        <!-- HEALTH CALCULATOR — BMI + Protein in one card -->
+        <section
+          id="section-health"
+          class="card bmi-card"
+          aria-label="Health Calculator"
+        >
+          <div class="section-header">
+            <div>
+              <h2>Health Calculator</h2>
+              <p class="section-sub">
+                BMI &amp; daily protein — one place, one weight entry
+              </p>
+            </div>
+            <span class="bmi-badge" id="bmiStatusBadge">—</span>
+          </div>
+
+          <!-- Shared inputs: height (feet + inches) + weight -->
+          <div class="bmi-layout">
+            <div class="bmi-inputs">
+              <!-- Height is always feet & inches per spec -->
+              <div class="feet-inches-row" id="feetInchesInput">
+                <div class="field-group">
+                  <label for="heightFeet">Height — Feet</label>
+                  <input
+                    type="number"
+                    id="heightFeet"
+                    placeholder="e.g. 5"
+                    min="1"
+                    max="9"
+                  />
+                </div>
+                <div class="field-group">
+                  <label for="heightInches">Inches</label>
+                  <input
+                    type="number"
+                    id="heightInches"
+                    placeholder="e.g. 9"
+                    min="0"
+                    max="11"
+                  />
+                </div>
+              </div>
+
+              <!-- Single weight field used for both BMI and protein -->
+              <div class="field-group">
+                <label for="healthWeight">Weight (kg)</label>
+                <input
+                  type="number"
+                  id="healthWeight"
+                  placeholder="e.g. 70"
+                  min="10"
+                  max="300"
+                />
+              </div>
+
+              <div class="field-group">
+                <label for="activityLevel">Activity Level</label>
+                <select id="activityLevel">
+                  <option value="1.2">Sedentary (desk job)</option>
+                  <option value="1.4" selected>Lightly Active</option>
+                  <option value="1.6">Moderately Active</option>
+                  <option value="1.8">Very Active (heavy lifting)</option>
+                </select>
+              </div>
+
+              <div class="bmi-btn-row">
+                <button class="btn-secondary" onclick="calculateHealth()">
+                  Calculate →
+                </button>
+                <button class="btn-reset-bmi" onclick="resetHealth()">
+                  ↺ Reset
+                </button>
+              </div>
+              <p class="bmi-saved-note hidden" id="bmiSavedNote">
+                Last result restored from memory
+              </p>
+            </div>
+
+            <!-- BMI visual ring -->
+            <div class="bmi-visual">
+              <div class="bmi-ring" id="bmiRing">
+                <div class="bmi-ring-inner">
+                  <span class="bmi-num" id="bmiNum">?</span>
+                  <span class="bmi-unit">BMI</span>
+                </div>
+              </div>
+              <div class="bmi-category" id="bmiCategory">Enter your stats</div>
+
+              <div class="bmi-scale">
+                <div class="scale-seg under" title="Underweight: &lt; 18.5">
+                  Under
+                </div>
+                <div class="scale-seg normal" title="Normal: 18.5–24.9">
+                  Normal
+                </div>
+                <div class="scale-seg over" title="Overweight: 25–29.9">
+                  Over
+                </div>
+                <div class="scale-seg obese" title="Obese: ≥ 30">Obese</div>
+              </div>
+              <div class="scale-labels">
+                <span>18.5</span><span>25</span><span>30</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Protein result (shown after calculation) -->
+          <div class="health-protein-result hidden" id="healthProteinResult">
+            <div class="health-protein-inner">
+              <div class="protein-ring" id="proteinRing">
+                <div class="protein-ring-inner">
+                  <span class="protein-num" id="proteinNum">?</span>
+                  <span class="protein-unit">g/day</span>
+                </div>
+              </div>
+              <div class="nutrition-info">
+                <p class="nutrition-label">Daily Protein Requirement</p>
+                <p class="nutrition-detail" id="nutritionDetail">
+                  Enter your weight to calculate.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EXERCISE DATABASE with YouTube Links -->
+        <section
+          id="section-exercises"
+          class="card exercises-card"
+          aria-label="Exercise Database"
+        >
+          <div class="section-header">
+            <div>
+              <h2>Exercise Database</h2>
+              <p class="section-sub">
+                Learn proper form — watch tutorial videos
+              </p>
+            </div>
+            <!-- Filter by muscle group -->
+            <select
+              id="muscleFilter"
+              class="filter-select"
+              onchange="filterExercises()"
+            >
+              <option value="all">All Muscles</option>
+              <option value="Chest">Chest</option>
+              <option value="Back">Back</option>
+              <option value="Shoulders">Shoulders</option>
+              <option value="Biceps">Biceps</option>
+              <option value="Triceps">Triceps</option>
+              <option value="Legs">Legs</option>
+              <option value="Core">Core</option>
+              <option value="Cardio">Cardio</option>
+              <option value="Flexibility">Flexibility</option>
+            </select>
+          </div>
+
+          <div class="exercise-search-bar">
+            <input
+              type="text"
+              id="exerciseSearch"
+              placeholder="Search Exercise"
+              oninput="filterExercises()"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="exercise-db-grid" id="exerciseDbGrid">
+            <!-- Cards injected by JS -->
+          </div>
+        </section>
+
+        <!-- MOTIVATION SECTION -->
+        <section
+          id="section-motivation"
+          class="card motivation-card"
+          aria-label="Daily motivation"
+        >
+          <div class="section-header">
+            <div>
+              <h2>Daily Motivation</h2>
+              <p class="section-sub">Stay fired up</p>
+            </div>
+          </div>
+          <div class="motivation-body">
+            <blockquote id="quoteText" class="quote-display">
+              Hit the button to get your daily spark!
+            </blockquote>
+            <button class="btn-motivation" onclick="getMotivation()">
+              <span>Get Motivation</span>
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>Gym Bro &copy; 2026 &mdash; Built to keep you moving.</p>
+      </footer>
+    </div>
+    <!-- end #appWrapper -->
+
+    <script src="script.js"></script>
+  </body>
+</html>
